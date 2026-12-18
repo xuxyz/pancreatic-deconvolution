@@ -51,5 +51,18 @@ def main():
                         metric=metric,delta=v.mean(),lower=lo,upper=hi,donors=len(v)))
     pd.DataFrame(rows).to_csv(FOL/'additional_paired_bootstrap.csv',index=False)
 
+    profile = pd.read_csv(FOL/'final_sensitivity/dirichlet_moment_predictions.csv')
+    profile = profile[profile.method.eq('profile_dirichlet_moment')]
+    paired = weak_pred.merge(profile,on=keys,suffixes=('_tuned','_profile'),validate='one_to_one')
+    np.testing.assert_allclose(paired.truth_tuned,paired.truth_profile)
+    matched=[]
+    for depth, group in paired.groupby('depth_tuned'):
+        rng=np.random.default_rng(4762)
+        for metric in ['coverage','mae','width','interval_score']:
+            delta=(group[metric+'_tuned']-group[metric+'_profile']).groupby(group.donor_tuned).mean().to_numpy()
+            lo,hi=np.quantile(delta[rng.integers(0,len(delta),(10000,len(delta)))].mean(1),[.025,.975])
+            matched.append(dict(depth=depth,metric=metric,delta=delta.mean(),lower=lo,upper=hi,donors=len(delta)))
+    pd.DataFrame(matched).to_csv(FOL/'matched_tuning_bootstrap.csv',index=False)
+
 if __name__=='__main__':
     main()

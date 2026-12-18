@@ -76,39 +76,30 @@ def spread():
     fig.tight_layout(w_pad=.6)
     save(fig,'donor_spread')
 
-def tradeoff():
-    data=pd.read_csv(FOL/'final_validation_table.csv')
-    data=data[data.panel.str.startswith('A.') & data.depth.eq(20000)]
-    fig,ax=plt.subplots(figsize=(5.5,2.05))
-    styles={
-        'fixed_Laplace':('Fixed','#62717b','o',(12,-4)),
-        'uncertain_Gibbs':('Dirichlet','#426da3','s',(12,6)),
-        'uncertain_CAVI':('Mean-field VI','#8e6db0','D',(7,-5)),
-        'coverage_tuned_Gibbs':('Tuned Gibbs','#d68d27','s',(6,0)),
-        'weak_dirichlet_moment':('Weak Dirichlet','#9b5227','^',(-3,-15)),
-        'lognormal_moment':('Gene-specific','#127f72','o',(6,6)),
-        'lognormal_common_variance':('Common variance','#61a9a2','o',(6,-11)),
-        'residual_calibrated':('Empirical','#a13d59','^',(-8,7))
-    }
-    for method,(label,c,marker,offset) in styles.items():
-        r=data[data.method.eq(method)].iloc[0]
-        x,y=100*r.width,100*r.coverage
-        ax.scatter(x,y,color=c,marker=marker,s=35,zorder=3)
-        ax.annotate(label,(x,y),xytext=offset,textcoords='offset points',fontsize=8.2,
-                    ha='right' if offset[0]<-4 else 'left',va='center',color=c)
-    ax.axhline(90,c='#333333',lw=.85,ls='--')
-    ax.set(xlim=(0,18.4),ylim=(-4,105),xlabel='Mean interval width (percentage points)',
-           ylabel='Coverage (%)')
-    ax.grid(alpha=.18)
-    fig.tight_layout()
-    save(fig,'tradeoff')
+def calibration_grid():
+    data=pd.read_csv(FOL/'weak_prior_sensitivity/inner_scores.csv')
+    fig,axs=plt.subplots(1,2,figsize=(5.5,1.95))
+    for depth,color,marker in [(2000,'#326d99','o'),(20000,'#b87325','s')]:
+        g=data[data.depth.eq(depth)].groupby('fitted_kappa')[['coverage','width']].mean()
+        for ax,metric in zip(axs,['coverage','width']):
+            ax.plot(g.index,100*g[metric],marker=marker,color=color,ms=4,lw=1.5,label=f'{depth:,} UMIs')
+    for ax,ylabel in zip(axs,['Coverage (%)','Interval width (pp)']):
+        ax.set(xscale='log',xlabel=r'Dirichlet concentration $\kappa$',ylabel=ylabel)
+        ax.set_xticks([10,100,1000,10000],['10','100','1k','10k'])
+        ax.grid(axis='y',alpha=.2)
+    axs[0].axhline(90,ls='--',lw=.85,c='black')
+    axs[0].set_ylim(0,102)
+    axs[1].set_ylim(bottom=0)
+    fig.legend(*axs[0].get_legend_handles_labels(),loc='upper center',ncol=2,frameon=False)
+    fig.tight_layout(rect=[0,0,1,.83],w_pad=1.5)
+    save(fig,'calibration_grid')
 
 def table():
     d=pd.read_csv(FOL/'final_validation_table.csv')
     a=d[d.panel.str.startswith('A.')]
     labels=[('simplex_LS','Simplex least squares'),('fixed_Laplace','Fixed Laplace'),
-            ('uncertain_Gibbs','Dirichlet Gibbs'),('uncertain_CAVI','Dirichlet mean-field VI'),
-            ('coverage_tuned_Gibbs','Coverage-tuned Gibbs'),('weak_dirichlet_moment','Weak Dirichlet moments'),
+            ('uncertain_Gibbs','Profile-tuned Gibbs'),('uncertain_CAVI','Dirichlet mean-field VI'),
+            ('coverage_tuned_Gibbs','Coverage-tuned Gibbs'),('profile_dirichlet_moment','Profile-tuned moments'),('weak_dirichlet_moment','Coverage-tuned moments'),
             ('lognormal_moment','Gene-specific log-normal'),('lognormal_common_variance','Common-variance log-normal'),
             ('residual_calibrated','Empirical error intervals')]
     rows=[]
@@ -118,6 +109,9 @@ def table():
         for col,digits,scale in [('mae',2,100),('coverage',1,100),('width',2,100),('interval_score',1,100)]:
             v=sub[col].to_numpy()
             vals.append('--' if np.isnan(v).all() else '/'.join(f'{x*scale:.{digits}f}' for x in v))
+        if name=='weak_dirichlet_moment':
+            label=r'\textbf{'+label+'}'
+            vals=[r'\textbf{'+v+'}' if i!=2 else v for i,v in enumerate(vals)]
         rows.append(label+' & '+' & '.join(vals)+r' \\')
     rows.append(r'\midrule')
     rows.append(r'\multicolumn{5}{l}{\textit{B. Matched Baron subset (4 donors)}} \\')
@@ -128,4 +122,4 @@ def table():
     (OUT/'table1_rows.tex').write_text('\n'.join(rows)+'\n')
 
 if __name__=='__main__':
-    workflow();controls();spread();tradeoff();table()
+    workflow();controls();spread();calibration_grid();table()
