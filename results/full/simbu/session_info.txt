@@ -1,0 +1,35 @@
+R version 4.5.3 (2026-03-11)
+Platform: aarch64-apple-darwin20.0.0
+Running under: macOS Tahoe 26.4
+
+Matrix products: default
+BLAS/LAPACK: <R environment>/lib/libopenblas.0.dylib;  LAPACK version 3.12.0
+
+locale:
+[1] C.UTF-8/C.UTF-8/C.UTF-8/C/C.UTF-8/C.UTF-8
+
+time zone: America/New_York
+tzcode source: system (macOS)
+
+attached base packages:
+[1] stats4    stats     graphics  grDevices utils     datasets  methods  
+[8] base     
+
+other attached packages:
+ [1] SummarizedExperiment_1.40.0 Biobase_2.70.0             
+ [3] GenomicRanges_1.62.1        Seqinfo_1.0.0              
+ [5] IRanges_2.44.0              S4Vectors_0.48.1           
+ [7] BiocGenerics_0.56.0         generics_0.1.4             
+ [9] MatrixGenerics_1.22.0       matrixStats_1.5.0          
+[11] Matrix_1.7-6                SimBu_1.12.0               
+
+loaded via a namespace (and not attached):
+ [1] vctrs_0.7.3         cli_3.6.6           rlang_1.3.0        
+ [4] DelayedArray_0.36.1 glue_1.8.1          grid_4.5.3         
+ [7] tibble_3.3.1        abind_1.4-8         lifecycle_1.0.5    
+[10] compiler_4.5.3      dplyr_1.2.1         codetools_0.2-20   
+[13] pkgconfig_2.0.3     Rcpp_1.1.2          XVector_0.50.0     
+[16] BiocParallel_1.44.0 proxyC_0.6.0        lattice_0.23-1     
+[19] R6_2.6.1            tidyselect_1.2.1    SparseArray_1.10.10
+[22] pillar_1.11.1       parallel_4.5.3      magrittr_2.0.5     
+[25] tools_4.5.3         S4Arrays_1.10.1    

@@ -1,0 +1,8 @@
+{
+  "package": "SimBu 1.12.0",
+  "samples_per_donor_arm": 8,
+  "donors": 4,
+  "ncells": 100,
+  "RNA_truth": "Type-specific count-mass bookkeeping rows, aggregated and scaled identically to expression, removed before depth resampling. Sum of tags verified equal to real gene sum.",
+  "scope": "Custom fixed RNA-content scaling only; not a complete simulation of bulk protocol effects."
+}

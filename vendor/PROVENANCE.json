@@ -1,0 +1,11 @@
+{
+  "repository": "https://github.com/Danko-Lab/BayesPrism",
+  "archive_url": "https://api.github.com/repos/Danko-Lab/BayesPrism/tarball/main",
+  "archive_sha256": "e5d4933a0d7559e4e9242e4230dbee4aa66e2d7b27bd13ca3cd3428025c385ee",
+  "extracted_directory": "Danko-Lab-BayesPrism-1905205",
+  "commit_prefix": "1905205",
+  "source_modified": false,
+  "target_batch_information": "Updated BayesPrism profiles pool six unlabelled mixtures per donor/scenario; custom models fit individual mixtures independently.",
+  "package_version": "2.2.3",
+  "run_notes": "Official package installed from unmodified sources. GEP inputs preserve the same normalized donor-balanced reference and selected genes. Outlier filtering disabled; no interval coverage inferred from CV alone."
+}

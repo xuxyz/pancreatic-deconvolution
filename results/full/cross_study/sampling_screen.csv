@@ -1,0 +1,3 @@
+scenario,method,depth,fits,failed,max_rhat,min_chain_ess
+cross_study,uncertain_Gibbs,2000,96,10,1.8699691015549535,3.0547748445131586
+cross_study,uncertain_Gibbs,20000,96,90,2.6460453540865747,3.218389343807459

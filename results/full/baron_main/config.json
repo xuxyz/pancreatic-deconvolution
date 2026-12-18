@@ -1,0 +1,29 @@
+{
+  "action": "prepare",
+  "dataset": "baron",
+  "name": "baron_main",
+  "genes": 500,
+  "seeds": [
+    4762,
+    4763
+  ],
+  "mixtures": 20,
+  "depths": [
+    2000,
+    20000
+  ],
+  "max_donors": 0,
+  "scenarios": [
+    "held_out_donor",
+    "same_donor",
+    "model_matched",
+    "gene_bias"
+  ],
+  "eligible_donors": [
+    "human1",
+    "human2",
+    "human3",
+    "human4"
+  ],
+  "reference_policy": "Selected eligible donors only; held-out donor excluded. Nested prior tuning uses labelled donor pseudobulks."
+}

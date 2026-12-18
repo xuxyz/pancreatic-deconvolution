@@ -1,0 +1,3 @@
+scenario,method,depth,fits,failed,max_rhat,min_chain_ess
+held_out_donor,uncertain_Gibbs,2000,12,0,1.006076305208542,108.9284365198346
+held_out_donor,uncertain_Gibbs,20000,12,0,1.0163927242539843,135.0657020972535

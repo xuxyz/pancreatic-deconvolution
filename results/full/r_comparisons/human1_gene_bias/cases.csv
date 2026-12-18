@@ -1,0 +1,7 @@
+dataset,donor,seed,mixture,depth,scenario,genes,kappa,case_id
+baron,human1,4762,0,2000,gene_bias,500,1000.0,2f181ce5e331c2ec9b
+baron,human1,4762,0,20000,gene_bias,500,1000.0,6ceda8e2598db5408e
+baron,human1,4762,1,2000,gene_bias,500,1000.0,4f6a34b6580a3631cc
+baron,human1,4762,1,20000,gene_bias,500,1000.0,04b8906560f55ddc3c
+baron,human1,4762,2,2000,gene_bias,500,1000.0,5be342ee5a73c6f239
+baron,human1,4762,2,20000,gene_bias,500,1000.0,28c901aadbb4117175

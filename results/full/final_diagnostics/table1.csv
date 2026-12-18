@@ -1,0 +1,15 @@
+panel,method,depth,mae,coverage,width
+"A. Atlas (24 donors, 192 mixtures per depth)",fixed_Laplace,2000,0.0294685627964366,0.5072916666666667,0.046498007864548
+"A. Atlas (24 donors, 192 mixtures per depth)",fixed_Laplace,20000,0.0285456291696943,0.1729166666666667,0.0146146953259626
+"A. Atlas (24 donors, 192 mixtures per depth)",simplex_LS,2000,0.0440841686411198,,
+"A. Atlas (24 donors, 192 mixtures per depth)",simplex_LS,20000,0.0418321496618189,,
+"A. Atlas (24 donors, 192 mixtures per depth)",uncertain_CAVI,2000,0.0298106386274173,0.2947916666666667,0.024315844638075
+"A. Atlas (24 donors, 192 mixtures per depth)",uncertain_CAVI,20000,0.0302762451134296,0.0812499999999999,0.0075432197737592
+"A. Atlas (24 donors, 192 mixtures per depth)",uncertain_Gibbs,2000,0.0296102455087339,0.496875,0.0469165521566141
+"A. Atlas (24 donors, 192 mixtures per depth)",uncertain_Gibbs,20000,0.0294928855167106,0.1999999999999999,0.0172473756554232
+"B. Matched Baron (4 donors, 12 mixtures per depth, point error only)",BayesPrism_final,2000,0.02561304755944929,,
+"B. Matched Baron (4 donors, 12 mixtures per depth, point error only)",BayesPrism_final,20000,0.026447782133233805,,
+"B. Matched Baron (4 donors, 12 mixtures per depth, point error only)",BayesPrism_first,2000,0.027338179852750243,,
+"B. Matched Baron (4 donors, 12 mixtures per depth, point error only)",BayesPrism_first,20000,0.027994133194271617,,
+"B. Matched Baron (4 donors, 12 mixtures per depth, point error only)",fixed_Laplace,2000,0.027327985443466443,,
+"B. Matched Baron (4 donors, 12 mixtures per depth, point error only)",fixed_Laplace,20000,0.02799243681419667,,

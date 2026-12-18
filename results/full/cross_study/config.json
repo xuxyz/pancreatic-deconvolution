@@ -1,0 +1,8 @@
+{
+  "common_genes": 16403,
+  "reference_study": "Baron GSE84133, inDrop, all four human donors",
+  "target_study": "Bandesh et al., GSE221156, 10x v2/v3, selected 24 donors",
+  "genes_selected_on": "Baron references only",
+  "kappa": 1000.0,
+  "caution": "Study, donor population and assay differ jointly; this is not an isolated causal protocol comparison. Gene-panel RNA truth recomputed from target counts."
+}

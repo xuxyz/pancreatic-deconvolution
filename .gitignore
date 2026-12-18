@@ -1,0 +1,17 @@
+.venv/
+.cache/
+__pycache__/
+.DS_Store
+data/
+results/**/cases/
+results/**/checkpoints/
+results/**/inner_cases/
+results/**/inner_fits/
+results/**/outer_fits/
+results/**/prior_*.npz
+results/**/*.rds
+results/**/*.mtx
+results/**/first_screen_checkpoints/
+results/**/outer_first_screen/
+results/**/inner/
+results/**/outer/

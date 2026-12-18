@@ -1,0 +1,30 @@
+{
+  "grid": [
+    300,
+    1000,
+    3000,
+    10000
+  ],
+  "inner_donors": 4,
+  "mixtures": 2,
+  "depths": [
+    2000,
+    20000
+  ],
+  "selection": "closest to 0.9 coverage by depth, among candidates with every validation fit passing; MAE tie break; fallback 10000 if none",
+  "steps": [
+    [
+      1500,
+      4000
+    ],
+    [
+      4000,
+      12000
+    ],
+    [
+      8000,
+      32000
+    ]
+  ],
+  "exploratory": true
+}

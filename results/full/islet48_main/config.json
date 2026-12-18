@@ -1,0 +1,47 @@
+{
+  "action": "prepare",
+  "dataset": "islet48",
+  "name": "islet48_main",
+  "genes": 500,
+  "seeds": [
+    4762
+  ],
+  "mixtures": 8,
+  "depths": [
+    2000,
+    20000
+  ],
+  "max_donors": 24,
+  "scenarios": [
+    "held_out_donor",
+    "same_donor",
+    "model_matched"
+  ],
+  "eligible_donors": [
+    "HP-20152-01",
+    "HP17117-01 T2D",
+    "HP1720901T2D",
+    "HP17300-01T2D",
+    "HP18054-01",
+    "HP18304",
+    "HP18320-01T2D",
+    "HP19047-01",
+    "SAMN08769026",
+    "SAMN11373103",
+    "SAMN11476721",
+    "SAMN11522709",
+    "SAMN11633049",
+    "SAMN11642375",
+    "SAMN12022246",
+    "SAMN12633894",
+    "SAMN12673306",
+    "SAMN13320559",
+    "SAMN13866285",
+    "SAMN15337453",
+    "SAMN16373925",
+    "SAMN16547514",
+    "SAMN17528599",
+    "SAMN17831932"
+  ],
+  "reference_policy": "Selected eligible donors only; held-out donor excluded. Nested prior tuning uses labelled donor pseudobulks."
+}

@@ -1,0 +1,9 @@
+{
+  "seed_base": 90000,
+  "replicates": 100,
+  "types": 3,
+  "genes": 30,
+  "kappa": 300,
+  "depth": 3000,
+  "rank_caution": "Posterior CDF histograms use thinned correlated chains. Coverage is primary; no exact uniformity-test claim is made."
+}

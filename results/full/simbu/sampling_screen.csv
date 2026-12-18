@@ -1,0 +1,5 @@
+scenario,method,depth,fits,failed,max_rhat,min_chain_ess
+simbu_beta_rna_x2,uncertain_Gibbs,2000,32,0,1.0085423207559627,101.34331144368954
+simbu_beta_rna_x2,uncertain_Gibbs,20000,32,0,1.010932574881533,101.84216727861748
+simbu_unscaled,uncertain_Gibbs,2000,32,0,1.0140727346086469,107.43361658609496
+simbu_unscaled,uncertain_Gibbs,20000,32,0,1.0142318409624893,101.11150596783204
